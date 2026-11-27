@@ -679,3 +679,82 @@ body{font-size:16px;font-weight:400}
 .diff-grid.three .diff-card{flex-direction:column;gap:14px}
 @media(max-width:900px){.diff-grid.three{grid-template-columns:1fr}}
 @media(max-width:560px){.flow-step{grid-template-columns:40px minmax(0,1fr);gap:14px}.flow-n{width:40px;height:40px;font-size:12px}.flow-line{left:19px}.flow-card{padding:20px}}
+
+/* ══════════════════════════════════════
+   v5 · MOBILE 100% (sem sobreposição)
+══════════════════════════════════════ */
+html { -webkit-text-size-adjust: 100%; }
+img, video, svg { max-width: 100%; }
+.hero-name, .sec-title, .proj-body h3, .flow-card h4, .cc-val { overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .hero { min-height: 0; padding: 0; }
+  .hero-inner { padding: 96px 0 40px; }
+  /* foto + anel em bloco próprio, afastado dos botões */
+  .image-wrapper { margin-top: 56px; padding-top: 0; width: 100%; }
+  .hero-ring { width: min(260px, 72vw); bottom: 4%; }
+  .hero-photo { max-width: min(240px, 62vw); margin-bottom: 0; }
+  .image-wrapper::after { bottom: -1px; height: 30%; }
+  .hero-cta { margin-bottom: 8px; }
+
+  /* cards de projeto: rodapé ocupa a largura toda */
+  .proj-wide .proj-footer, .proj-footer { align-self: stretch; width: 100%; padding: 14px 20px; }
+  .proj-wide .proj-body, .proj-body { padding: 22px 20px; }
+  .proj-play { left: 10px; bottom: 10px; padding: 6px 11px 6px 9px; font-size: 10px; }
+  .proj-idx { top: 10px; left: 12px; }
+  .diff-lead, .flow-end { padding: 0 4px; }
+}
+
+@media (max-width: 720px) {
+  .container { padding: 0 18px; }
+  .nav-inner { padding: 0 18px; height: 60px; gap: 12px; }
+  .nav-logo img { height: 40px; }
+  .nav-links { top: 60px; padding: 18px; max-height: calc(100vh - 60px); overflow-y: auto; }
+  .nav-links a { display: block; padding: 6px 0; font-size: 13px; }
+  .hamburger { margin-left: auto; padding: 10px; }
+  .hero-inner { padding: 84px 0 36px; }
+  .hero-bio p { font-size: 15px; }
+  .hero-quote { margin: 16px 0; font-size: 13.5px; text-align: left; }
+  .hero-tag { font-size: 10.5px; padding: 5px 11px; }
+  .sec-title { font-size: clamp(28px, 8.4vw, 40px); }
+  .skills-sec, .proj-sec, .diff-sec, .contact-sec { padding: 64px 0; }
+  .proj-header { margin-bottom: 36px; }
+  .proj-grid { gap: 20px; }
+  .stack { gap: 28px; }
+  .stack-cat { grid-template-columns: 30px minmax(0, 1fr); gap: 4px 10px; padding: 18px 0 20px; }
+  .stack-cat h4 { font-size: clamp(22px, 6.4vw, 28px); }
+  .orbit { width: min(100%, 440px); }
+  .chip { --cs: clamp(30px, 8.4cqw, 44px); }
+  .tip { font-size: 9.5px; padding: 3px 8px; }
+  .contact-grid { margin-top: 36px; gap: 14px; }
+  .contact-card { padding: 22px 14px; }
+  .vm-top { margin-bottom: 8px; }
+  .vmodal { width: 96vw; }
+  /* botão do WhatsApp flutuante menor, para não cobrir texto */
+  .wa { width: 46px; height: 46px; right: 14px; bottom: 14px; opacity: .94; }
+  .wa svg { width: 22px; height: 22px; }
+  footer { padding: 28px 0 84px; }
+}
+
+@media (max-width: 480px) {
+  .hero-cta { gap: 10px; }
+  .btn { padding: 13px 20px; }
+  .hero-ring { width: min(230px, 68vw); }
+  .flow { gap: 14px; }
+  .flow-card h4 { font-size: 19px; }
+  .flow-card p { font-size: 14.5px; }
+  .proj-tags { margin: 12px 0; }
+}
+
+@media (max-width: 360px) {
+  .nav-inner, .container { padding-left: 14px; padding-right: 14px; }
+  .hero-name { font-size: clamp(32px, 11vw, 40px); }
+  .hero-tag { font-size: 10px; letter-spacing: .04em; }
+  .flow-step { grid-template-columns: 34px minmax(0, 1fr); gap: 10px; }
+  .flow-n { width: 34px; height: 34px; font-size: 11px; }
+  .flow-line { left: 16px; }
+  .flow-card { padding: 16px; }
+}
+
+/* touch: sem dica de mouse */
+@media (hover: none) { .stack-hint { display: none; } }
